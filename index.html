@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Basic Leaflet Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+</head>
+
+<body>
+
+  <div id="map" style="width: 600px; height: 400px"></div>
+
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="PPR_Program_Sites.geojson"></script>
+  <link href='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css' rel='stylesheet' />
+
+  <script>
+    //sets view of map at lat and long of Frank Glavin Playground
+    var map = L.map('map').setView([ 39.986466010840402, -75.101296252612599], 13);
+
+   // this is the prompt I used with Amazon Q : "how can i add a mapbox base map to my leaflet map" 
+
+   //L.tileLayer displays map's base imagery. In this case, we are using map box as the base map. 
+    L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
+    attribution: '© Mapbox',
+    id: 'mapbox/streets-v11',
+    accessToken: 'pk.eyJ1IjoibmVzYWNrIiwiYSI6ImNtbGhhNHhncDA3NGozZW9xYmFrdWQ4dzQifQ.DIbmKfSVjWxhZ-DGPOhYJA'
+  }).addTo(map);
+
+
+      var style = {
+      radius: 8, 
+      fillColor : '#ff7800',
+      color : '#0000',
+      weight : 1, 
+      opacity: 1, 
+      fillOpacity : .8
+    }
+    var worldPlaces = L.geoJson(places, { //L.geoJson allows the data to be parsed and processed so it can be displayed on the map
+        pointToLayer: function(feature,latlng) {
+              console.log(feature.properties)
+              return L.circleMarker(latlng, { //L.circleMarker makes the point on the map a green circle instead of a location marker
+                radius: 2, 
+                color: 'green',
+                  //step4
+              });   
+          },
+
+
+/* filter: function(feature, layer){
+          if(feature.properties.name === 'Lisbon'){
+              return true
+                        }
+      } */
+    filter: function(feature, layer){
+        if(feature.properties.park_name === "Frank Glavin Playground"){
+             return true
+                       };
+        
+     }
+    }).addTo(map) 
+
+  </script>
+
+</body>
+</html>
